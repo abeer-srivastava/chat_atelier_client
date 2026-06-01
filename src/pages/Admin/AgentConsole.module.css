@@ -1,0 +1,40 @@
+.console { display: grid; grid-template-columns: 1fr 1.5fr; gap: 16px; min-height: 500px; }
+
+.queueSection {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px; overflow: hidden;
+}
+.queueHeader { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.queueTitle { font-size: 15px; font-weight: 600; color: #e2e8f0; margin: 0; }
+.queueCount { font-size: 12px; color: #f59e0b; font-weight: 600; background: rgba(245,158,11,0.15); padding: 3px 10px; border-radius: 12px; }
+.queueList { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+
+.queueItem {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px; padding: 14px; transition: all 0.2s;
+}
+.queueItem:hover { background: rgba(255,255,255,0.05); border-color: rgba(99,102,241,0.2); }
+.queueItemHeader { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.userId { font-size: 13px; font-weight: 600; color: #e2e8f0; margin-right: 12px; }
+.waitTime { font-size: 12px; color: #f59e0b; }
+.preview { font-size: 12px; color: #94a3b8; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acceptBtn {
+  padding: 6px 14px; background: linear-gradient(135deg, #10b981, #059669);
+  border: none; border-radius: 8px; color: white; font-size: 12px;
+  font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s;
+}
+.acceptBtn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(16,185,129,0.3); }
+
+.emptyQueue { text-align: center; padding: 40px 20px; color: #64748b; }
+.emptyIcon { font-size: 36px; display: block; margin-bottom: 8px; }
+
+.chatSection {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px; display: flex; align-items: center; justify-content: center;
+}
+.chatPlaceholder { text-align: center; color: #64748b; padding: 40px; }
+.placeholderIcon { font-size: 48px; display: block; margin-bottom: 16px; }
+.chatPlaceholder h3 { font-size: 16px; color: #94a3b8; margin: 0 0 8px; }
+.chatPlaceholder p { font-size: 13px; margin: 0; max-width: 280px; line-height: 1.5; }
+
+@media (max-width: 768px) { .console { grid-template-columns: 1fr; } }

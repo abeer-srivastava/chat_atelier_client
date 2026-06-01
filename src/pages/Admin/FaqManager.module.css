@@ -1,0 +1,85 @@
+.manager { display: flex; flex-direction: column; gap: 16px; }
+.loading { color: #94a3b8; padding: 40px; text-align: center; }
+.toolbar { display: flex; gap: 12px; align-items: center; }
+.searchInput {
+  flex: 1; padding: 10px 16px; background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 10px;
+  color: #e2e8f0; font-size: 14px; font-family: 'Inter', sans-serif;
+  outline: none; transition: border-color 0.2s;
+}
+.searchInput:focus { border-color: rgba(99,102,241,0.5); }
+.searchInput::placeholder { color: #64748b; }
+.addBtn {
+  padding: 10px 20px; background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border: none; border-radius: 10px; color: white; font-size: 14px;
+  font-weight: 600; cursor: pointer; white-space: nowrap; font-family: 'Inter', sans-serif;
+  transition: all 0.2s;
+}
+.addBtn:hover { transform: translateY(-1px); box-shadow: 0 4px 15px rgba(99,102,241,0.4); }
+
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.filterPill {
+  padding: 6px 14px; background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 20px;
+  color: #94a3b8; font-size: 12px; font-weight: 500; cursor: pointer;
+  transition: all 0.2s; font-family: 'Inter', sans-serif;
+}
+.filterPill:hover { background: rgba(255,255,255,0.08); }
+.filterActive { background: rgba(99,102,241,0.15) !important; border-color: rgba(99,102,241,0.3); color: #a5b4fc; }
+
+.table { border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.06); }
+.tableHeader {
+  display: grid; grid-template-columns: 2fr 1fr 0.8fr 1fr;
+  padding: 12px 16px; background: rgba(255,255,255,0.03);
+  font-size: 12px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.tableRow {
+  display: grid; grid-template-columns: 2fr 1fr 0.8fr 1fr;
+  padding: 14px 16px; border-top: 1px solid rgba(255,255,255,0.04);
+  align-items: center; transition: background 0.2s; font-size: 13px;
+}
+.tableRow:hover { background: rgba(255,255,255,0.03); }
+.question { color: #e2e8f0; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.category { color: #94a3b8; text-transform: capitalize; }
+.status { font-size: 12px; font-weight: 600; }
+.active { color: #10b981; }
+.inactive { color: #ef4444; }
+.actions { display: flex; gap: 8px; }
+.editBtn, .deleteBtn {
+  padding: 4px 10px; border-radius: 6px; font-size: 12px; cursor: pointer;
+  border: none; font-family: 'Inter', sans-serif; transition: all 0.2s;
+}
+.editBtn { background: rgba(99,102,241,0.1); color: #a5b4fc; }
+.editBtn:hover { background: rgba(99,102,241,0.2); }
+.deleteBtn { background: rgba(239,68,68,0.1); color: #fca5a5; }
+.deleteBtn:hover { background: rgba(239,68,68,0.2); }
+.empty { padding: 40px; text-align: center; color: #64748b; font-size: 14px; }
+
+.modalOverlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+.modal {
+  background: #1a1f2e; border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px; padding: 28px; width: 90%; max-width: 520px;
+  animation: slideUp 0.3s ease;
+}
+.modalTitle { font-size: 18px; font-weight: 700; color: #e2e8f0; margin: 0 0 20px; }
+.formGroup { margin-bottom: 16px; }
+.formGroup label { display: block; font-size: 12px; font-weight: 600; color: #94a3b8; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+.formGroup input, .formGroup textarea, .formGroup select {
+  width: 100%; padding: 10px 14px; background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 10px;
+  color: #e2e8f0; font-size: 14px; font-family: 'Inter', sans-serif;
+  outline: none; transition: border-color 0.2s; box-sizing: border-box;
+}
+.formGroup input:focus, .formGroup textarea:focus, .formGroup select:focus { border-color: rgba(99,102,241,0.5); }
+.formGroup textarea { resize: vertical; min-height: 100px; }
+.formGroup select { appearance: none; cursor: pointer; }
+.modalActions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px; }
+.cancelBtn { padding: 10px 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #94a3b8; font-size: 14px; cursor: pointer; font-family: 'Inter', sans-serif; }
+.saveBtn { padding: 10px 20px; background: linear-gradient(135deg, #6366f1, #8b5cf6); border: none; border-radius: 10px; color: white; font-size: 14px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }

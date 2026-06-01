@@ -1,0 +1,207 @@
+/* ============================================================
+   ChatBubble — CSS Module
+   ============================================================ */
+
+/* ---------- Row Layout ---------- */
+.row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 4px;
+  animation: slideUp 0.3s var(--ease-out) both;
+}
+
+.rowLeft {
+  justify-content: flex-start;
+  padding-right: 48px;
+}
+
+.rowRight {
+  justify-content: flex-end;
+  padding-left: 48px;
+}
+
+/* ---------- Avatar ---------- */
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.avatarBot {
+  background: var(--accent-gradient);
+  color: #fff;
+}
+
+.avatarAgent {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #fff;
+}
+
+/* ---------- Bubble ---------- */
+.bubbleWrapper {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.bubble {
+  padding: 10px 14px;
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.user {
+  background: var(--accent-gradient);
+  color: #fff;
+  border-radius: 16px 16px 4px 16px;
+  box-shadow: 0 2px 12px rgba(99, 102, 241, 0.25);
+}
+
+.bot {
+  background: var(--glass-bg-light);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  border-radius: 16px 16px 16px 4px;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.agent {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  color: var(--text-primary);
+  border-radius: 16px 16px 16px 4px;
+}
+
+/* ---------- Text & Markdown ---------- */
+.text {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.markdown {
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+}
+
+.markdown p {
+  margin: 0 0 8px;
+}
+
+.markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown code {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+.markdown pre {
+  background: rgba(0, 0, 0, 0.35);
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  margin: 8px 0;
+}
+
+.markdown pre code {
+  background: none;
+  padding: 0;
+}
+
+.markdown ul,
+.markdown ol {
+  padding-left: 20px;
+  margin: 4px 0;
+}
+
+.markdown li {
+  list-style: disc;
+  margin: 2px 0;
+}
+
+.markdown ol li {
+  list-style: decimal;
+}
+
+.markdown a {
+  color: var(--text-accent);
+  text-decoration: underline;
+  text-decoration-color: rgba(165, 180, 252, 0.4);
+  text-underline-offset: 2px;
+}
+
+.markdown a:hover {
+  text-decoration-color: var(--text-accent);
+}
+
+.markdown strong {
+  font-weight: var(--fw-semibold);
+}
+
+.markdown table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 8px 0;
+  font-size: var(--fs-xs);
+}
+
+.markdown th,
+.markdown td {
+  border: 1px solid var(--border-default);
+  padding: 6px 8px;
+  text-align: left;
+}
+
+.markdown th {
+  background: rgba(255, 255, 255, 0.04);
+  font-weight: var(--fw-semibold);
+}
+
+/* ---------- Meta ---------- */
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px 0;
+}
+
+.time {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: var(--fw-regular);
+}
+
+.lowConfidence {
+  font-size: 10px;
+  color: var(--warning);
+  font-weight: var(--fw-medium);
+}
+
+/* ---------- System Message ---------- */
+.system {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+  animation: fadeIn 0.3s var(--ease-default) both;
+}
+
+.systemText {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  font-style: italic;
+  background: rgba(148, 163, 184, 0.06);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+}
